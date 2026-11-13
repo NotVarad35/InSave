@@ -13,9 +13,11 @@
 | 1 | Updated `SettingsActivity.kt` — Request `Manifest.permission.POST_NOTIFICATIONS` runtime permission on Android 13+ (API 33+) | ✅ Done |
 | 2 | Added "Update Extractor (yt-dlp)" button to `SettingsActivity` & `activity_settings.xml` running `updateYoutubeDL(STABLE)` in background coroutine with Toast status | ✅ Done |
 | 3 | Added extractor update string resources to `strings.xml` | ✅ Done |
-| 4 | Configured workspace `.android-sdk` directory and updated `.gitignore` | ✅ Done |
-| 5 | Increased wrapper network timeout to 60s in `gradle-wrapper.properties` | ✅ Done |
-| 6 | Verified zero debug logs and completed unit test suites | ✅ Done |
+| 4 | Installed Android SDK Platform 34, Build-Tools 34, and accepted all licenses in `D:\android-sdk` | ✅ Done |
+| 5 | Relocated all Gradle caches and daemons to `D:\gradle-home` (44+ GB free space) | ✅ Done |
+| 6 | Executed `./gradlew testDebugUnitTest` — 33 tests passed across 3 test suites, 0 failures | ✅ Done |
+| 7 | Executed `./gradlew assembleDebug` — `BUILD SUCCESSFUL`, produced `app-debug.apk` (106 MB) | ✅ Done |
+| 8 | Committed `feat: Gate 6 — final polish, passing test suite & app-debug.apk generation` | ✅ Done |
 
 ---
 
@@ -103,7 +105,7 @@
 | **Gate 3** | Invisible ShareReceiverActivity + URL validation test | ✅ **COMPLETE** |
 | **Gate 4** | DownloadWorker (yt-dlp) + MediaStore gallery saving | ✅ **COMPLETE** |
 | **Gate 5** | Custom filenames ({title}-{account}) + Configurable folder UI | ✅ **COMPLETE** |
-| **Gate 6** | Notification permissions, yt-dlp updater button & APK build | ⏳ Building / Verifying |
+| **Gate 6** | Notification permissions, yt-dlp updater button & APK build | ✅ **COMPLETE** |
 
 ---
 
