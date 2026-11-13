@@ -14,9 +14,9 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
-        // Only ship ARM64 (devices) + x86_64 (emulator); strips unused ABIs to keep APK lean.
+        // Only ship ARM64 (devices); strips unused ABIs to keep APK lean for physical Nothing Phone (2a).
         ndk {
-            abiFilters += listOf("arm64-v8a", "x86_64")
+            abiFilters += listOf("arm64-v8a")
         }
     }
 
@@ -60,6 +60,9 @@ dependencies {
     // No lighter alternative: youtubedl-android is the only on-device yt-dlp wrapper for Android.
     implementation(libs.youtubedl.android.library)
     implementation(libs.youtubedl.android.ffmpeg)
+
+    // Nothing Phone Glyph SDK
+    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar", "*.aar"))))
 
     // Unit testing — pure JVM, no Android framework needed for InstagramUrlExtractor
     testImplementation(libs.junit)

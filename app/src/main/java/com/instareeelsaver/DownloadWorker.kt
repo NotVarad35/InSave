@@ -28,6 +28,8 @@ class DownloadWorker(
 
         ensureEnginesInitialized()
 
+        val glyphHelper = GlyphProgressHelper(applicationContext).apply { init() }
+
         setForeground(createForegroundInfo(progressText = applicationContext.getString(R.string.notification_downloading)))
 
         val tempDir = File(applicationContext.cacheDir, "temp_reels").apply {
@@ -45,6 +47,7 @@ class DownloadWorker(
             YoutubeDL.getInstance().execute(request) { progress, _, _ ->
                 if (progress > 0) {
                     val percent = progress.toInt().coerceIn(0, 100)
+                    glyphHelper.updateProgress(percent)
                     setForegroundAsync(
                         createForegroundInfo(
                             progressText = "${applicationContext.getString(R.string.notification_downloading)} $percent%",
@@ -73,6 +76,7 @@ class DownloadWorker(
                 downloadedFile.delete()
 
                 if (savedUri != null) {
+                    glyphHelper.flashCompletion()
                     showCompletionNotification(success = true)
                     Result.success()
                 } else {
@@ -87,6 +91,7 @@ class DownloadWorker(
             showCompletionNotification(success = false)
             Result.failure()
         } finally {
+            glyphHelper.release()
             tempDir.deleteRecursively()
         }
     }

@@ -179,6 +179,30 @@ Device Gallery (Movies/InstaReelSaver/*.mp4)
 
 ---
 
+### Gate 7 — Nothing Phone (2a) Glyph Interface & APK Slimming ✅
+**Deliverables:**
+- [x] APK Slimming (`app/build.gradle.kts`):
+  - Strip `x86_64` from `ndk.abiFilters`, retaining `arm64-v8a` for physical Nothing Phone (2a).
+- [x] Glyph Developer Kit SDK Integration:
+  - Local `glyph-matrix-sdk-2.0.aar` installed in `app/libs/` and integrated via `fileTree`.
+  - Added `com.nothing.ketchum.permission.ENABLE` and test `NothingKey` metadata in `AndroidManifest.xml`.
+- [x] Glyph Progress Controller (`GlyphProgressHelper.kt`):
+  - Service lifecycle management (`init`, `onServiceConnected`, `openSession`, `closeSession`, `unInit`).
+  - Device registration for Phone (2a) models (`Glyph.DEVICE_23111` / `DEVICE_23113`).
+  - Channel C dynamic progress bar mapping (`0% - 100%`).
+  - Channel A completion flash.
+  - Fully resilient with `runCatching` fallback for non-Nothing devices.
+- [x] Worker Integration (`DownloadWorker.kt`):
+  - Real-time progress updates linked to `YoutubeDL.getInstance().execute()`.
+  - Flash on success, clean resource release in `finally` block.
+
+**Exit Criteria:**
+- `testDebugUnitTest` passes without regressions.
+- `assembleDebug` builds slim arm64 APK (~53 MB).
+- 3-step manual verification check provided.
+
+---
+
 ## URL Validation Regex
 
 ```kotlin

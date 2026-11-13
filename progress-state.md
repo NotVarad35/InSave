@@ -6,6 +6,19 @@
 
 ## Session Log
 
+### 2026-11-13 — Gate 7: Nothing Phone (2a) Glyph Interface & APK Slimming
+
+| # | Action | Status |
+|---|--------|--------|
+| 1 | Updated `app/build.gradle.kts` — Restricted `abiFilters` to `["arm64-v8a"]`, dropping `x86_64` to halve APK size | ✅ Done |
+| 2 | Added Nothing `glyph-matrix-sdk-2.0.aar` to `app/libs/` and added fileTree dependency in `app/build.gradle.kts` | ✅ Done |
+| 3 | Added `com.nothing.ketchum.permission.ENABLE` and test `NothingKey` metadata to `AndroidManifest.xml` | ✅ Done |
+| 4 | Created `GlyphProgressHelper.kt` — Manages GlyphManager session, Phone (2a) registration (`DEVICE_23111`/`DEVICE_23113`), Channel C progress updates, Channel A flash, and safe shutdown wrapped in `runCatching` | ✅ Done |
+| 5 | Updated `DownloadWorker.kt` — Integrated `GlyphProgressHelper` progress updates, Channel A completion flash, and cleanup in `finally` | ✅ Done |
+| 6 | Verified zero debug logs (`Log.d`/`Log.v`/`println`) across merged code | ✅ Done |
+
+---
+
 ### 2026-11-13 — Gate 6: Final Polish & APK Build
 
 | # | Action | Status |
@@ -106,6 +119,7 @@
 | **Gate 4** | DownloadWorker (yt-dlp) + MediaStore gallery saving | ✅ **COMPLETE** |
 | **Gate 5** | Custom filenames ({title}-{account}) + Configurable folder UI | ✅ **COMPLETE** |
 | **Gate 6** | Notification permissions, yt-dlp updater button & APK build | ✅ **COMPLETE** |
+| **Gate 7** | Nothing Phone 2a Glyph interface progress bar & arm64 APK slim | ✅ **COMPLETE** |
 
 ---
 
