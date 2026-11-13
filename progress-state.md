@@ -6,6 +6,20 @@
 
 ## Session Log
 
+### 2026-11-13 — Gate 3: Invisible ShareReceiverActivity & URL Validation
+
+| # | Action | Status |
+|---|--------|--------|
+| 1 | Created `InstagramUrlExtractor.kt` — pure Kotlin helper parsing `/reel/`, `/reels/`, `/p/`, `/tv/` URLs | ✅ Done |
+| 2 | Created `ShareReceiverActivity.kt` — zero-UI receiver with `Theme.NoDisplay`, Toast feedback, finish() | ✅ Done |
+| 3 | Created `InstagramUrlExtractorTest.kt` — 18 unit tests covering all URL formats, captions, edge cases | ✅ Done |
+| 4 | Created `ShareReceiverActivityTest.kt` — URL extraction and intent edge cases | ✅ Done |
+| 5 | Added `junit:4.13.2` to `libs.versions.toml` and `app/build.gradle.kts` | ✅ Done |
+| 6 | Verified regex and extraction across 15 test assertions | ✅ Done |
+| 7 | Committed `feat: Gate 3 — ShareReceiverActivity & URL extraction unit tests` | ✅ Done |
+
+---
+
 ### 2026-11-13 — Gate 2: Gradle & Manifest Setup
 
 | # | Action | Status |
@@ -44,8 +58,8 @@
 |------|-------------|--------|
 | **Gate 1** | AGENTS.md, GEMINI.md, spec.md created | ✅ **COMPLETE** |
 | **Gate 2** | Gradle deps, abiFilters, Manifest permissions/intent-filter | ✅ **COMPLETE** |
-| Gate 3 | Invisible ShareReceiverActivity + URL validation test | ⏳ Pending approval |
-| Gate 4 | DownloadWorker (yt-dlp) + MediaStore gallery saving | ⏳ Pending |
+| **Gate 3** | Invisible ShareReceiverActivity + URL validation test | ✅ **COMPLETE** |
+| Gate 4 | DownloadWorker (yt-dlp) + MediaStore gallery saving | ⏳ Pending approval |
 
 ---
 

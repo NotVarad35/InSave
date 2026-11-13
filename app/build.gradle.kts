@@ -42,6 +42,10 @@ android {
     kotlinOptions {
         jvmTarget = "1.8"
     }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
 }
 
 dependencies {
@@ -56,4 +60,7 @@ dependencies {
     // No lighter alternative: youtubedl-android is the only on-device yt-dlp wrapper for Android.
     implementation(libs.youtubedl.android.library)
     implementation(libs.youtubedl.android.ffmpeg)
+
+    // Unit testing — pure JVM, no Android framework needed for InstagramUrlExtractor
+    testImplementation(libs.junit)
 }
