@@ -18,8 +18,6 @@ import java.io.FileOutputStream
  */
 object MediaStoreHelper {
 
-    private const val DIRECTORY_NAME = "InstaReelSaver"
-    private const val RELATIVE_PATH = "Movies/$DIRECTORY_NAME"
     private const val MIME_TYPE_VIDEO = "video/mp4"
 
     suspend fun saveVideoToGallery(
@@ -29,23 +27,37 @@ object MediaStoreHelper {
     ): Uri? = withContext(Dispatchers.IO) {
         if (!sourceFile.exists()) return@withContext null
 
+        val subfolder = SettingsPreferences.getSubfolder(context)
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            saveViaMediaStoreQ(context = context, sourceFile = sourceFile, displayName = displayName)
+            saveViaMediaStoreQ(
+                context = context,
+                sourceFile = sourceFile,
+                displayName = displayName,
+                subfolder = subfolder
+            )
         } else {
-            saveLegacy(context = context, sourceFile = sourceFile, displayName = displayName)
+            saveLegacy(
+                context = context,
+                sourceFile = sourceFile,
+                displayName = displayName,
+                subfolder = subfolder
+            )
         }
     }
 
     private fun saveViaMediaStoreQ(
         context: Context,
         sourceFile: File,
-        displayName: String
+        displayName: String,
+        subfolder: String
     ): Uri? {
         val resolver = context.contentResolver
+        val relativePath = "Movies/$subfolder"
         val contentValues = ContentValues().apply {
             put(MediaStore.Video.Media.DISPLAY_NAME, displayName)
             put(MediaStore.Video.Media.MIME_TYPE, MIME_TYPE_VIDEO)
-            put(MediaStore.Video.Media.RELATIVE_PATH, RELATIVE_PATH)
+            put(MediaStore.Video.Media.RELATIVE_PATH, relativePath)
             put(MediaStore.Video.Media.IS_PENDING, 1)
         }
 
@@ -72,11 +84,12 @@ object MediaStoreHelper {
     private fun saveLegacy(
         context: Context,
         sourceFile: File,
-        displayName: String
+        displayName: String,
+        subfolder: String
     ): Uri? {
         val targetDir = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES),
-            DIRECTORY_NAME
+            subfolder
         )
         if (!targetDir.exists()) {
             targetDir.mkdirs()

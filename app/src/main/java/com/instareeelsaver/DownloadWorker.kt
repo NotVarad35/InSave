@@ -33,7 +33,7 @@ class DownloadWorker(
         val tempDir = File(applicationContext.cacheDir, "temp_reels").apply {
             if (!exists()) mkdirs()
         }
-        val outputTemplate = File(tempDir, "%(id)s.%(ext)s").absolutePath
+        val outputTemplate = File(tempDir, "%(title).50B-%(uploader,uploader_id)s.%(ext)s").absolutePath
 
         val request = YoutubeDLRequest(targetUrl).apply {
             addOption("-f", "bestvideo+bestaudio/best")
@@ -60,11 +60,15 @@ class DownloadWorker(
             }?.maxByOrNull { it.lastModified() }
 
             if (downloadedFile != null && downloadedFile.exists()) {
-                val finalName = "Instagram_${downloadedFile.name}"
+                val fallbackShortCode = targetUrl.trimEnd('/').substringAfterLast('/')
+                val sanitizedName = FileNameSanitizer.sanitizeFileName(
+                    rawName = downloadedFile.name,
+                    fallbackId = fallbackShortCode
+                )
                 val savedUri = MediaStoreHelper.saveVideoToGallery(
                     context = applicationContext,
                     sourceFile = downloadedFile,
-                    displayName = finalName
+                    displayName = sanitizedName
                 )
                 downloadedFile.delete()
 

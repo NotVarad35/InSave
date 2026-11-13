@@ -136,6 +136,32 @@ Device Gallery (Movies/InstaReelSaver/*.mp4)
 
 ---
 
+### Gate 5 — Custom Filenames & Configurable Download Folder ✅
+**Deliverables:**
+- [x] `FileNameSanitizer.kt`:
+  - Sanitizes filename: removes illegal path chars (`/`, `\`, `:`, `*`, `?`, `"`, `<`, `>`, `|`) and newlines (`\r`, `\n`)
+  - Trims and falls back to `<id>-<uploader>.mp4` if title/caption is empty
+  - Sanitizes subfolder path: strips leading/trailing slashes, falls back to `InstaReelSaver`
+- [x] `SettingsPreferences.kt`:
+  - Manages `SharedPreferences` storage for target subfolder name
+- [x] `SettingsActivity.kt` + `activity_settings.xml`:
+  - Visible launcher Activity (`ACTION_MAIN` / `CATEGORY_LAUNCHER`)
+  - Edit and save custom subfolder name in `Movies/`
+- [x] `MediaStoreHelper.kt`:
+  - Dynamically reads configured subfolder from `SettingsPreferences`
+- [x] `DownloadWorker.kt`:
+  - Updated output template `%(title).50B-%(uploader,uploader_id)s.%(ext)s`
+  - Sanitizes downloaded filename before passing to `MediaStoreHelper`
+- [x] `FileNameSanitizerTest.kt`:
+  - Unit tests covering illegal chars, newlines, empty fallbacks, and subfolder trimming
+
+**Exit Criteria:**
+- Unit tests for filename/subfolder sanitizer pass.
+- `SettingsActivity` allows changing subfolder.
+- Downloads land in `Movies/<custom_folder>/<title>-<account>.mp4`.
+
+---
+
 ## URL Validation Regex
 
 ```kotlin

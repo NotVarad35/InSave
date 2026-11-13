@@ -26,6 +26,19 @@
         android:extractNativeLibs="true">
 
         <!--
+            SettingsActivity — Visible launcher entry point to view and configure the download folder.
+        -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
             ShareReceiverActivity — zero-UI entry point.
             Theme.NoDisplay: no window is created; app is invisible to the user.
             Receives text/plain shares from Instagram (and any app sharing a URL).

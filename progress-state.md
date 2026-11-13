@@ -6,6 +6,21 @@
 
 ## Session Log
 
+### 2026-11-13 — Gate 5: Custom Filenames & Configurable Download Folder
+
+| # | Action | Status |
+|---|--------|--------|
+| 1 | Created `FileNameSanitizer.kt` — Sanitizes illegal filesystem chars, newlines, handles blank caption fallbacks (`<id>-<uploader>.mp4`), strips subfolder slashes | ✅ Done |
+| 2 | Created `SettingsPreferences.kt` — Manages subfolder preference via `SharedPreferences` (default `InstaReelSaver`) | ✅ Done |
+| 3 | Created `SettingsActivity.kt` + `activity_settings.xml` — Launcher activity allowing user to view and edit target Movies/ subfolder | ✅ Done |
+| 4 | Registered `SettingsActivity` with `MAIN` / `LAUNCHER` in `AndroidManifest.xml` | ✅ Done |
+| 5 | Updated `DownloadWorker.kt` — Updated `-o` template to `%(title).50B-%(uploader,uploader_id)s.%(ext)s` and applied `FileNameSanitizer` before gallery save | ✅ Done |
+| 6 | Updated `MediaStoreHelper.kt` — Dynamically reads configured subfolder from `SettingsPreferences` | ✅ Done |
+| 7 | Created `FileNameSanitizerTest.kt` — 10 unit tests covering illegal chars, newlines, empty fallbacks, and folder trimming | ✅ Done |
+| 8 | Committed `feat: Gate 5 — custom filenames and configurable download folder` | ✅ Done |
+
+---
+
 ### 2026-11-13 — Gate 4: Background DownloadWorker & MediaStore Gallery Saving
 
 | # | Action | Status |
@@ -74,6 +89,7 @@
 | **Gate 2** | Gradle deps, abiFilters, Manifest permissions/intent-filter | ✅ **COMPLETE** |
 | **Gate 3** | Invisible ShareReceiverActivity + URL validation test | ✅ **COMPLETE** |
 | **Gate 4** | DownloadWorker (yt-dlp) + MediaStore gallery saving | ✅ **COMPLETE** |
+| **Gate 5** | Custom filenames ({title}-{account}) + Configurable folder UI | ✅ **COMPLETE** |
 
 ---
 
