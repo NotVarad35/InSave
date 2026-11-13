@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Network access for yt-dlp to reach Instagram CDN -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Required to promote DownloadWorker to a foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Runtime permission required on Android 13+ to post progress notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Write to public Movies/ directory on Android 9 and below (SDK ≤ 28) -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <application
+        android:name=".InstaReelSaverApp"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.InstaReelSaver"
+        android:extractNativeLibs="true">
+
+        <!--
+            ShareReceiverActivity — zero-UI entry point.
+            Theme.NoDisplay: no window is created; app is invisible to the user.
+            Receives text/plain shares from Instagram (and any app sharing a URL).
+        -->
+        <activity
+            android:name=".ShareReceiverActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay">
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            DownloadWorker runs inside a foreground service so Android does not kill
+            the process mid-download. DATA_SYNC type matches network + disk I/O work.
+        -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge"
+            xmlns:tools="http://schemas.android.com/tools" />
+
+    </application>
+
+</manifest>

@@ -1,0 +1,4 @@
+<resources>
+    <!-- Base application theme — only used by non-NoDisplay contexts (e.g. crash dialogs) -->
+    <style name="Theme.InstaReelSaver" parent="Theme.AppCompat.NoActionBar" />
+</resources>

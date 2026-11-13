@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">InstaReelSaver</string>
+    <string name="download_channel_name">Reel Downloads</string>
+    <string name="toast_downloading">Downloading Reel\u2026</string>
+    <string name="toast_invalid_link">Not an Instagram link</string>
+</resources>

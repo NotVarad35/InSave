@@ -6,6 +6,25 @@
 
 ## Session Log
 
+### 2026-11-13 — Gate 2: Gradle & Manifest Setup
+
+| # | Action | Status |
+|---|--------|--------|
+| 1 | Discovered `youtubedl-android` v0.16.0+ is on **Maven Central** (not JitPack) | ✅ Done |
+| 2 | Pinned to `0.18.1` (latest stable, Maven Central, Apache-2.0) | ✅ Done |
+| 3 | Created `settings.gradle.kts` — mavenCentral + JitPack (transitive) + google | ✅ Done |
+| 4 | Created `build.gradle.kts` (root) — plugin declarations only | ✅ Done |
+| 5 | Created `gradle/libs.versions.toml` — version catalog | ✅ Done |
+| 6 | Created `app/build.gradle.kts` — abiFilters (arm64-v8a + x86_64), `jniLibs { useLegacyPackaging = true }` | ✅ Done |
+| 7 | Created `gradle/wrapper/gradle-wrapper.properties` — Gradle 8.6 | ✅ Done |
+| 8 | Created `gradle.properties` — JVM heap, parallel, config-cache | ✅ Done |
+| 9 | Created `app/src/main/AndroidManifest.xml` — permissions + intent-filter + `extractNativeLibs=true` | ✅ Done |
+| 10 | Created `app/src/main/res/values/strings.xml` + `themes.xml` | ✅ Done |
+| 11 | Created `.gitignore` | ✅ Done |
+| 12 | Committed `feat: Gate 2 — Gradle deps, abiFilters, AndroidManifest` | ✅ Done |
+
+---
+
 ### 2026-11-13 — Project Bootstrap
 
 | # | Action | Status |
@@ -24,8 +43,8 @@
 | Gate | Description | Status |
 |------|-------------|--------|
 | **Gate 1** | AGENTS.md, GEMINI.md, spec.md created | ✅ **COMPLETE** |
-| Gate 2 | Gradle deps, abiFilters, Manifest permissions/intent-filter | ⏳ Pending approval |
-| Gate 3 | Invisible ShareReceiverActivity + URL validation test | ⏳ Pending |
+| **Gate 2** | Gradle deps, abiFilters, Manifest permissions/intent-filter | ✅ **COMPLETE** |
+| Gate 3 | Invisible ShareReceiverActivity + URL validation test | ⏳ Pending approval |
 | Gate 4 | DownloadWorker (yt-dlp) + MediaStore gallery saving | ⏳ Pending |
 
 ---
