@@ -6,6 +6,18 @@
 
 ## Session Log
 
+### 2026-11-13 — App Rebranding & Custom Icon (InSave)
+
+| # | Action | Status |
+|---|--------|--------|
+| 1 | Saved source icon image to project root `app_icon_source.png` | ✅ Done |
+| 2 | Updated app label and settings title to `InSave` in `strings.xml` | ✅ Done |
+| 3 | Generated high-resolution square `ic_launcher.png` and circular `ic_launcher_round.png` across all densities (`mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi`) | ✅ Done |
+| 4 | Rebuilt and verified with `testDebugUnitTest` and `assembleDebug` | ✅ Done |
+| 5 | Stream-installed updated `app-debug.apk` directly to Nothing Phone (2a) via ADB | ✅ Done |
+
+---
+
 ### 2026-11-13 — Gate 7: Nothing Phone (2a) Glyph Interface & APK Slimming
 
 | # | Action | Status |

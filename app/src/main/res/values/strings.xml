@@ -1,14 +1,14 @@
 <resources>
-    <string name="app_name">InstaReelSaver</string>
+    <string name="app_name">InSave</string>
     <string name="download_channel_name">Reel Downloads</string>
     <string name="toast_downloading">Downloading Reel\u2026</string>
     <string name="toast_invalid_link">Invalid Instagram link</string>
     <string name="notification_downloading">Downloading Reel\u2026</string>
     <string name="notification_success">Saved to gallery \u2713</string>
     <string name="notification_failure">Download failed</string>
-    <string name="settings_title">InstaReelSaver Settings</string>
+    <string name="settings_title">InSave Settings</string>
     <string name="settings_subfolder_label">Download Subfolder (inside Movies/):</string>
-    <string name="settings_subfolder_hint">InstaReelSaver</string>
+    <string name="settings_subfolder_hint">InSave</string>
     <string name="settings_save_button">Save Settings</string>
     <string name="settings_saved_toast">Download folder updated</string>
     <string name="settings_storage_preview">Target location: Movies/%1$s</string>
