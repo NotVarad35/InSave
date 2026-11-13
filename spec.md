@@ -162,6 +162,23 @@ Device Gallery (Movies/InstaReelSaver/*.mp4)
 
 ---
 
+### Gate 6 — Final Polish & APK Build
+**Deliverables:**
+- [ ] `SettingsActivity.kt`:
+  - Request `POST_NOTIFICATIONS` runtime permission on Android 13+ (API 33+)
+  - Add "Update Extractor (yt-dlp)" button running `YoutubeDL.getInstance().updateYoutubeDL(context, STABLE)` in background coroutine with Toast feedback
+- [ ] Gradle & SDK Configuration:
+  - Valid `gradle-wrapper.jar` and Gradle distribution
+  - Run `./gradlew testDebugUnitTest assembleDebug`
+- [ ] Production Artifact:
+  - Generate `app-debug.apk` and provide 3-step verification for installation via ADB or file transfer
+
+**Exit Criteria:**
+- `./gradlew testDebugUnitTest` passes all unit tests.
+- `./gradlew assembleDebug` successfully produces `app-debug.apk`.
+
+---
+
 ## URL Validation Regex
 
 ```kotlin

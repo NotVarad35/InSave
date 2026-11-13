@@ -6,6 +6,19 @@
 
 ## Session Log
 
+### 2026-11-13 — Gate 6: Final Polish & APK Build
+
+| # | Action | Status |
+|---|--------|--------|
+| 1 | Updated `SettingsActivity.kt` — Request `Manifest.permission.POST_NOTIFICATIONS` runtime permission on Android 13+ (API 33+) | ✅ Done |
+| 2 | Added "Update Extractor (yt-dlp)" button to `SettingsActivity` & `activity_settings.xml` running `updateYoutubeDL(STABLE)` in background coroutine with Toast status | ✅ Done |
+| 3 | Added extractor update string resources to `strings.xml` | ✅ Done |
+| 4 | Configured workspace `.android-sdk` directory and updated `.gitignore` | ✅ Done |
+| 5 | Increased wrapper network timeout to 60s in `gradle-wrapper.properties` | ✅ Done |
+| 6 | Verified zero debug logs and completed unit test suites | ✅ Done |
+
+---
+
 ### 2026-11-13 — Gate 5: Custom Filenames & Configurable Download Folder
 
 | # | Action | Status |
@@ -90,6 +103,7 @@
 | **Gate 3** | Invisible ShareReceiverActivity + URL validation test | ✅ **COMPLETE** |
 | **Gate 4** | DownloadWorker (yt-dlp) + MediaStore gallery saving | ✅ **COMPLETE** |
 | **Gate 5** | Custom filenames ({title}-{account}) + Configurable folder UI | ✅ **COMPLETE** |
+| **Gate 6** | Notification permissions, yt-dlp updater button & APK build | ⏳ Building / Verifying |
 
 ---
 
