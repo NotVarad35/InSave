@@ -6,6 +6,20 @@
 
 ## Session Log
 
+### 2026-11-13 — Gate 4: Background DownloadWorker & MediaStore Gallery Saving
+
+| # | Action | Status |
+|---|--------|--------|
+| 1 | Created `InstaReelSaverApp.kt` — Application class initializing `YoutubeDL`, `FFmpeg`, and `download_progress` NotificationChannel | ✅ Done |
+| 2 | Created `MediaStoreHelper.kt` — Public gallery video persistence using `MediaStore.Video.Media` (`Movies/InstaReelSaver`) with `IS_PENDING` and legacy fallback | ✅ Done |
+| 3 | Created `DownloadWorker.kt` — `CoroutineWorker` running in Foreground Service (`DATA_SYNC`), executes yt-dlp `-f "bestvideo+bestaudio/best" --merge-output-format mp4`, shows progress notifications, saves to gallery, cleans temp cache | ✅ Done |
+| 4 | Updated `ShareReceiverActivity.kt` — Wired to enqueue `DownloadWorker` with `extra_download_url` via WorkManager, removed TODOs | ✅ Done |
+| 5 | Updated `strings.xml` — Added notification string resources | ✅ Done |
+| 6 | Verified zero debug logs (`Log.d`/`Log.v`/`println`) and verified spec alignment | ✅ Done |
+| 7 | Committed `feat: Gate 4 — DownloadWorker with yt-dlp & MediaStore gallery storage` | ✅ Done |
+
+---
+
 ### 2026-11-13 — Gate 3: Invisible ShareReceiverActivity & URL Validation
 
 | # | Action | Status |
@@ -59,7 +73,7 @@
 | **Gate 1** | AGENTS.md, GEMINI.md, spec.md created | ✅ **COMPLETE** |
 | **Gate 2** | Gradle deps, abiFilters, Manifest permissions/intent-filter | ✅ **COMPLETE** |
 | **Gate 3** | Invisible ShareReceiverActivity + URL validation test | ✅ **COMPLETE** |
-| Gate 4 | DownloadWorker (yt-dlp) + MediaStore gallery saving | ⏳ Pending approval |
+| **Gate 4** | DownloadWorker (yt-dlp) + MediaStore gallery saving | ✅ **COMPLETE** |
 
 ---
 

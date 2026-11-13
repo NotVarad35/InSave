@@ -3,4 +3,7 @@
     <string name="download_channel_name">Reel Downloads</string>
     <string name="toast_downloading">Downloading Reel\u2026</string>
     <string name="toast_invalid_link">Invalid Instagram link</string>
+    <string name="notification_downloading">Downloading Reel\u2026</string>
+    <string name="notification_success">Saved to gallery \u2713</string>
+    <string name="notification_failure">Download failed</string>
 </resources>

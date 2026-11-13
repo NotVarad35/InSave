@@ -4,6 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.workDataOf
 
 /**
  * Zero-UI share-sheet receiver.
@@ -14,7 +17,7 @@ import androidx.appcompat.app.AppCompatActivity
  * Flow:
  *   1. Extract URL from Intent.EXTRA_TEXT via InstagramUrlExtractor.
  *   2. Show a Toast (the only permitted UI feedback per spec).
- *   3. TODO(Gate 4): Enqueue DownloadWorker via WorkManager.
+ *   3. Enqueue DownloadWorker via WorkManager with the extracted URL.
  *   4. finish() — control returns to Instagram instantly.
  */
 class ShareReceiverActivity : AppCompatActivity() {
@@ -26,12 +29,19 @@ class ShareReceiverActivity : AppCompatActivity() {
 
         if (url != null) {
             Toast.makeText(this, getString(R.string.toast_downloading), Toast.LENGTH_SHORT).show()
-            // TODO(Gate 4): enqueue DownloadWorker with url as input data
+            enqueueDownload(url)
         } else {
             Toast.makeText(this, getString(R.string.toast_invalid_link), Toast.LENGTH_SHORT).show()
         }
 
         finish()
+    }
+
+    private fun enqueueDownload(url: String) {
+        val workRequest = OneTimeWorkRequestBuilder<DownloadWorker>()
+            .setInputData(workDataOf(DownloadWorker.KEY_URL to url))
+            .build()
+        WorkManager.getInstance(applicationContext).enqueue(workRequest)
     }
 
     /**

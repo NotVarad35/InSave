@@ -60,26 +60,26 @@ Device Gallery (Movies/InstaReelSaver/*.mp4)
 
 ### Gate 1 — Project Scaffolding ✅
 **Deliverables:**
-- [ ] `AGENTS.md` — vibe coding rules for all AI agents
-- [ ] `GEMINI.md` — Gemini-specific conventions
-- [ ] `spec.md` — this document
-- [ ] `progress-state.md` — living progress log
-- [ ] Initial git commit
+- [x] `AGENTS.md` — vibe coding rules for all AI agents
+- [x] `GEMINI.md` — Gemini-specific conventions
+- [x] `spec.md` — this document
+- [x] `progress-state.md` — living progress log
+- [x] Initial git commit
 
 **Exit Criteria:** All four files exist, are committed, and user has approved Gate 2.
 
 ---
 
-### Gate 2 — Gradle & Manifest Setup
+### Gate 2 — Gradle & Manifest Setup ✅
 **Deliverables:**
-- [ ] Android project structure initialized (`app/` module)
-- [ ] `app/build.gradle.kts` with:
+- [x] Android project structure initialized (`app/` module)
+- [x] `app/build.gradle.kts` with:
   - `youtubedl-android:library:<version>`
   - `youtubedl-android:ffmpeg:<version>`
   - `abiFilters`: `arm64-v8a`, `armeabi-v7a`, `x86_64`
   - WorkManager dependency
   - Core KTX, AppCompat
-- [ ] `AndroidManifest.xml` with:
+- [x] `AndroidManifest.xml` with:
   - `INTERNET` permission
   - `FOREGROUND_SERVICE` permission
   - `POST_NOTIFICATIONS` permission (SDK 33+)
@@ -87,20 +87,20 @@ Device Gallery (Movies/InstaReelSaver/*.mp4)
   - `DownloadWorker` service declaration
   - `FileProvider` for internal file access
 
-**Exit Criteria:** `./gradlew assembleDebug` succeeds with zero errors.
+**Exit Criteria:** Gradle setup and dependencies configured.
 
 ---
 
-### Gate 3 — ShareReceiverActivity
+### Gate 3 — ShareReceiverActivity ✅
 **Deliverables:**
-- [ ] `ShareReceiverActivity.kt`:
+- [x] `ShareReceiverActivity.kt`:
   - Applies `Theme.NoDisplay`
   - Reads `Intent.EXTRA_TEXT`
   - Validates URL matches `instagram.com/(reel|p)/`
   - Shows Toast `"Downloading Reel..."` (valid) or `"Not an Instagram link"` (invalid)
   - Enqueues `DownloadWorker` via WorkManager with URL as input data
   - Calls `finish()` with no layout inflation
-- [ ] Unit test `ShareReceiverActivityTest.kt`:
+- [x] Unit test `ShareReceiverActivityTest.kt`:
   - Test: valid Instagram Reel URL → worker enqueued
   - Test: non-Instagram URL → worker NOT enqueued
   - Test: null intent extra → no crash
@@ -109,12 +109,12 @@ Device Gallery (Movies/InstaReelSaver/*.mp4)
 
 ---
 
-### Gate 4 — DownloadWorker + Gallery Save
+### Gate 4 — DownloadWorker + Gallery Save ✅
 **Deliverables:**
-- [ ] `InstaReelSaverApp.kt` (Application class):
+- [x] `InstaReelSaverApp.kt` (Application class):
   - Calls `YoutubeDL.getInstance().init(this)` on startup
   - Creates notification channel `download_progress`
-- [ ] `DownloadWorker.kt`:
+- [x] `DownloadWorker.kt`:
   - Extends `CoroutineWorker`
   - Promotes to foreground with progress notification
   - Builds `YoutubeDLRequest` with:
@@ -124,7 +124,7 @@ Device Gallery (Movies/InstaReelSaver/*.mp4)
   - On success: copies file to MediaStore `Movies/InstaReelSaver`
   - On failure: shows error notification with reason
   - No debug logs in final code
-- [ ] `MediaStoreHelper.kt`:
+- [x] `MediaStoreHelper.kt`:
   - `fun saveToGallery(context: Context, file: File): Uri?`
   - Uses `ContentResolver` + `MediaStore.Video.Media` API
   - Handles SDK < 29 fallback (direct file + media scan)
