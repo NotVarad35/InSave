@@ -1,4 +1,4 @@
-# AGENTS.md — Vibe Coding Rules for InstaReelSaver
+# AGENTS.md — Vibe Coding Rules for InSave
 
 > Every AI agent (Gemini, Copilot, Claude, etc.) working on this repo **must** read and follow these rules before generating any code.
 
@@ -44,11 +44,15 @@
 
 | Concern | Required Approach |
 |---------|------------------|
-| Trigger | `Intent.ACTION_SEND` / `text/plain` Activity |
+| App Name / Package | `InSave` / `com.insave` |
+| Trigger | `Intent.ACTION_SEND` / `text/plain` `Activity` (not `AppCompatActivity`) |
 | Theme | `@android:style/Theme.NoDisplay` |
 | Extraction | `youtubedl-android` (on-device, no cloud) |
-| Background | WorkManager `DownloadWorker` via ForegroundService |
-| Storage | `MediaStore` → `Movies/InstaReelSaver` |
-| Min SDK | 26 |
+| Background | WorkManager `DownloadWorker` via `dataSync` ForegroundService |
+| Storage | `MediaStore` → `Movies/InSave` (configurable subfolder) |
+| Min SDK | 29 (Android 10) |
+| Target SDK | 34 (Android 14) |
+| ABI | `arm64-v8a` |
 | Language | Kotlin only (no Java files) |
-| Format | `-f "bestvideo+bestaudio/best" --merge-output-format mp4` |
+| Format | `-f "bestvideo+bestaudio/best" --merge-output-format mp4` (fallback: `best[ext=mp4]/best`) |
+| Glyph | Optional Nothing Phone (2a) progress bar via `glyph-matrix-sdk-2.0.aar` |
