@@ -24,13 +24,21 @@
 |------|-------------|--------|
 | **Gate 1** | Docs updated & old `com.instareeelsaver` code removed on `remake/insave` | ✅ Complete |
 | **Gate 2** | Gradle config, manifest (`<queries>`), monochrome icon, layouts/strings | ✅ Complete |
-| **Gate 3** | Extractors, sanitizers, preferences, `ShareReceiverActivity` & unit tests | ⏳ Pending |
+| **Gate 3** | Extractors, sanitizers, preferences, `ShareReceiverActivity` & unit tests | ✅ Complete |
 | **Gate 4** | `EngineInitializer`, `MediaStoreHelper`, `GlyphProgressHelper`, `DownloadWorker` | ⏳ Pending |
 | **Gate 5** | `InSaveApp`, `SettingsActivity`, unit tests & `app-debug.apk` build | ⏳ Pending |
 
 ---
 
 ## Session Log
+
+### 2026-12-20 — Gate 3: Utilities, Share Receiver & Unit Tests
+- Added `InstagramUrlExtractor.kt` (supports `www.`/`m.`, trims trailing prose punctuation, extracts clean shortcode).
+- Added `FileNameSanitizer.kt` (case-insensitive `.mp4` stripping before trimming, `NA` placeholder cleanup, traversal-safe subfolder, default `"InSave"`).
+- Added `ShareIntentParser.kt` (accepts `text/plain` with optional charset parameters; pure JVM testable).
+- Added `SettingsPreferences.kt` (persists subfolder and `last_error`).
+- Added `ShareReceiverActivity.kt` (extends platform `Activity` with `Theme.NoDisplay`, safe WorkManager enqueue).
+- Added unit tests: `InstagramUrlExtractorTest.kt`, `FileNameSanitizerTest.kt`, `ShareIntentParserTest.kt`.
 
 ### 2026-12-20 — Gate 2: Gradle, Manifest & Resources
 - Configured `settings.gradle.kts`, `gradle/libs.versions.toml`, and `app/build.gradle.kts` (`com.insave`, `minSdk = 29`, `targetSdk = 34`, `arm64-v8a`, `lifecycle-runtime-ktx:2.7.0`, `youtubedl-android:0.18.1`).
