@@ -25,12 +25,18 @@
 | **Gate 1** | Docs updated & old `com.instareeelsaver` code removed on `remake/insave` | ✅ Complete |
 | **Gate 2** | Gradle config, manifest (`<queries>`), monochrome icon, layouts/strings | ✅ Complete |
 | **Gate 3** | Extractors, sanitizers, preferences, `ShareReceiverActivity` & unit tests | ✅ Complete |
-| **Gate 4** | `EngineInitializer`, `MediaStoreHelper`, `GlyphProgressHelper`, `DownloadWorker` | ⏳ Pending |
+| **Gate 4** | `EngineInitializer`, `MediaStoreHelper`, `GlyphProgressHelper`, `DownloadWorker` | ✅ Complete |
 | **Gate 5** | `InSaveApp`, `SettingsActivity`, unit tests & `app-debug.apk` build | ⏳ Pending |
 
 ---
 
 ## Session Log
+
+### 2026-12-20 — Gate 4: Engine, MediaStore, Glyph & Worker
+- Added `EngineInitializer.kt` (Mutex-guarded lazy `YoutubeDL` + `FFmpeg` init on `Dispatchers.IO`, reports real init failures).
+- Added `MediaStoreHelper.kt` (pure API 29+ scoped `MediaStore`, deletes `IS_PENDING = 1` rows on null stream, checks `update()`).
+- Added `GlyphProgressHelper.kt` (API-33+ guard, `@Volatile` + `synchronized` state, `delay()` instead of `Thread.sleep()`).
+- Added `DownloadWorker.kt` (per-work temp dir and notification ID, throttled progress, monochrome icon, `--no-playlist`, format fallback, real error reporting with `last_error` persistence, proper `CancellationException` rethrow).
 
 ### 2026-12-20 — Gate 3: Utilities, Share Receiver & Unit Tests
 - Added `InstagramUrlExtractor.kt` (supports `www.`/`m.`, trims trailing prose punctuation, extracts clean shortcode).
