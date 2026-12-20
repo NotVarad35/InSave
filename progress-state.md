@@ -26,7 +26,7 @@
 | **Gate 2** | Gradle config, manifest (`<queries>`), monochrome icon, layouts/strings | ✅ Complete |
 | **Gate 3** | Extractors, sanitizers, preferences, `ShareReceiverActivity` & unit tests | ✅ Complete |
 | **Gate 4** | `EngineInitializer`, `MediaStoreHelper`, `GlyphProgressHelper`, `DownloadWorker` | ✅ Complete |
-| **Gate 5** | `InSaveApp`, `SettingsActivity`, unit tests & `app-debug.apk` build | ⚠️ Code complete / SDK missing locally |
+| **Gate 5** | `InSaveApp`, `SettingsActivity`, unit tests & `app-debug.apk` build | ✅ Complete |
 
 ---
 
@@ -36,7 +36,13 @@
 - Added `InSaveApp.kt` (notification channel only; no main-thread native extraction).
 - Added `SettingsActivity.kt` (subfolder editor + live preview, `POST_NOTIFICATIONS` request on API 33+, `lifecycleScope` + `EngineInitializer` `yt-dlp` updater, last-error display with Copy and Clear buttons).
 - Ran static hygiene check: zero `Log.d`/`Log.v`/`println`/`TODO` hits across `app/src`.
-- Ran `./gradlew.bat testDebugUnitTest assembleDebug`: Gradle 8.6 downloaded successfully, then stopped because no Android SDK is present on this machine (`ANDROID_HOME=Q:\git\app-related\Android` does not exist; `D:\android-sdk` not found). Needs `local.properties` pointing to a valid Android SDK (API 34) to execute tests and produce `app-debug.apk`.
+- Installed Android SDK command-line tools, `platform-tools`, `platforms;android-34`, and `build-tools;34.0.0` in `D:\andsda` (`local.properties` updated, gitignored).
+- Ran `.\gradlew.bat testDebugUnitTest assembleDebug --no-daemon`: `BUILD SUCCESSFUL` on first build!
+  - `FileNameSanitizerTest`: 7/7 passed
+  - `InstagramUrlExtractorTest`: 7/7 passed
+  - `ShareIntentParserTest`: 3/3 passed
+  - Total: **17/17 passed, 0 failures**
+  - Built APK: `app/build/outputs/apk/debug/app-debug.apk` (**61.58 MB**, `arm64-v8a`)
 
 ### 2026-12-20 — Gate 4: Engine, MediaStore, Glyph & Worker
 - Added `EngineInitializer.kt` (Mutex-guarded lazy `YoutubeDL` + `FFmpeg` init on `Dispatchers.IO`, reports real init failures).
