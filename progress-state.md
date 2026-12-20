@@ -33,6 +33,10 @@
 
 ## Session Log
 
+### 2026-12-20 — Docs: Screenshots Added
+- Added renamed screenshots to `docs/screenshots/share-sheet.png` and `docs/screenshots/settings.png`.
+- Embedded screenshots in `README.md`.
+
 ### 2026-12-20 — Gate 6: Glyph Channel C Fix, APK Rename & Release Prep
 - Verified on physical Nothing Phone (2a): downloads work and Channel A completion flash fires; Channel C progress bar did not light up using `displayProgress()`.
 - Fixed `GlyphProgressHelper.kt` to drive Phone (2a) / (2a) Plus Channel C (`C_1`..`C_24`) directly via `toggle()` (the same verified IPC path as Channel A), show an initial `C_1` segment immediately on service connect, deduplicate unchanged segment counts, and hold `100%` for `200 ms` before flashing Channel A.

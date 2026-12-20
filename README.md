@@ -2,6 +2,12 @@
 
 A zero-UI Android share-sheet receiver that downloads Instagram Reels, Posts, and TV videos on-device directly to your gallery (`Movies/InSave`).
 
+## Screenshots
+
+| Share Sheet | Settings |
+|:-----------:|:--------:|
+| <img src="docs/screenshots/share-sheet.png" alt="InSave pinned in Android share sheet" width="380" /> | <img src="docs/screenshots/settings.png" alt="InSave Settings screen" width="260" /> |
+
 ## Features
 
 - **Instant Share-to-Download:** Share any public Instagram `/reel/`, `/reels/`, `/p/`, or `/tv/` link to **InSave** — uses `Theme.NoDisplay` (`Activity`), shows a quick Toast, and returns straight to Instagram.
