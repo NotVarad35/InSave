@@ -45,6 +45,19 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
+
+    applicationVariants.all {
+        val variantName = name
+        val version = versionName
+        outputs.all {
+            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            output.outputFileName = if (variantName == "debug") {
+                "InSave-v${version}.apk"
+            } else {
+                "InSave-v${version}-${variantName}.apk"
+            }
+        }
+    }
 }
 
 dependencies {

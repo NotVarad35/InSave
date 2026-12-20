@@ -69,29 +69,29 @@ Device Gallery (Movies/InSave/*.mp4)
 - [x] Update `AGENTS.md`, `spec.md`, and `progress-state.md` for `InSave` (`com.insave`, `minSdk = 29`).
 
 ### Gate 2 — Gradle, Manifest & Resources
-- [ ] Configure `settings.gradle.kts` (`rootProject.name = "InSave"`) and `app/build.gradle.kts` (`namespace`/`applicationId = "com.insave"`, `minSdk = 29`, `targetSdk = 34`, `arm64-v8a`, `useLegacyPackaging = true`, pinned `youtubedl-android 0.18.1`).
-- [ ] Configure `AndroidManifest.xml` with `INTERNET`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `POST_NOTIFICATIONS`, `com.nothing.ketchum.permission.ENABLE`, `<queries>` for `com.nothing.thirdparty`, `tools:overrideLibrary`, `SettingsActivity`, `ShareReceiverActivity` (`Theme.NoDisplay`), and `SystemForegroundService` (`dataSync`). No `WRITE_EXTERNAL_STORAGE`.
-- [ ] Add monochrome vector icon `res/drawable/ic_stat_download.xml`.
-- [ ] Update `strings.xml`, `themes.xml`, and `activity_settings.xml` (including conditional last-error card + Copy button).
+- [x] Configure `settings.gradle.kts` (`rootProject.name = "InSave"`) and `app/build.gradle.kts` (`namespace`/`applicationId = "com.insave"`, `minSdk = 29`, `targetSdk = 34`, `arm64-v8a`, `useLegacyPackaging = true`, pinned `youtubedl-android 0.18.1`).
+- [x] Configure `AndroidManifest.xml` with `INTERNET`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `POST_NOTIFICATIONS`, `com.nothing.ketchum.permission.ENABLE`, `<queries>` for `com.nothing.thirdparty`, `tools:overrideLibrary`, `SettingsActivity`, `ShareReceiverActivity` (`Theme.NoDisplay`), and `SystemForegroundService` (`dataSync`). No `WRITE_EXTERNAL_STORAGE`.
+- [x] Add monochrome vector icon `res/drawable/ic_stat_download.xml`.
+- [x] Update `strings.xml`, `themes.xml`, and `activity_settings.xml` (including conditional last-error card + Copy button).
 
 ### Gate 3 — Utilities, ShareReceiverActivity & Unit Tests
-- [ ] `InstagramUrlExtractor.kt`: matches `http(s)://(www.|m.)?instagram.com/(reel|reels|p|tv)/<id>`, preserves query params, strips trailing prose punctuation.
-- [ ] `FileNameSanitizer.kt`: strips `.mp4` case-insensitively before trimming punctuation, cleans `NA` segments, supports clean shortcode fallback without query strings, default folder `"InSave"`.
-- [ ] `SettingsPreferences.kt`: stores subfolder (`InSave`) and `last_error` string.
-- [ ] `ShareReceiverActivity.kt`: extends `android.app.Activity` (`Theme.NoDisplay`), accepts `text/plain` with optional parameters, enqueues `DownloadWorker`, finishes immediately.
-- [ ] Unit tests: `InstagramUrlExtractorTest.kt`, `FileNameSanitizerTest.kt`, `ShareReceiverIntentParserTest.kt`.
+- [x] `InstagramUrlExtractor.kt`: matches `http(s)://(www.|m.)?instagram.com/(reel|reels|p|tv)/<id>`, preserves query params, strips trailing prose punctuation.
+- [x] `FileNameSanitizer.kt`: strips `.mp4` case-insensitively before trimming punctuation, cleans `NA` segments, supports clean shortcode fallback without query strings, default folder `"InSave"`.
+- [x] `SettingsPreferences.kt`: stores subfolder (`InSave`) and `last_error` string.
+- [x] `ShareReceiverActivity.kt`: extends `android.app.Activity` (`Theme.NoDisplay`), accepts `text/plain` with optional parameters, enqueues `DownloadWorker`, finishes immediately.
+- [x] Unit tests: `InstagramUrlExtractorTest.kt`, `FileNameSanitizerTest.kt`, `ShareIntentParserTest.kt`.
 
 ### Gate 4 — Download Engine, MediaStore, Glyph & Worker
-- [ ] `EngineInitializer.kt`: thread-safe (`Mutex`) lazy `YoutubeDL` + `FFmpeg` initialization on `Dispatchers.IO`.
-- [ ] `MediaStoreHelper.kt`: pure API 29+ `MediaStore.Video.Media` writer; cleans up `IS_PENDING = 1` rows on null stream or exception; verifies `update()` result.
-- [ ] `GlyphProgressHelper.kt`: API 33+ guard, `@Volatile` state across threads, `delay()` instead of `Thread.sleep()`, Phone (2a) (`23111`/`23113`) Channel C progress + Channel A flash, graceful no-op on non-Nothing devices.
-- [ ] `DownloadWorker.kt`: per-work temp dir and notification ID, safe `setForeground`, throttled progress updates, `--no-playlist`, format fallback, real error reporting + `last_error` storage, proper `CancellationException` handling.
+- [x] `EngineInitializer.kt`: thread-safe (`Mutex`) lazy `YoutubeDL` + `FFmpeg` initialization on `Dispatchers.IO`.
+- [x] `MediaStoreHelper.kt`: pure API 29+ `MediaStore.Video.Media` writer; cleans up `IS_PENDING = 1` rows on null stream or exception; verifies `update()` result.
+- [x] `GlyphProgressHelper.kt`: API 33+ guard, `@Volatile` state across threads, `delay()` instead of `Thread.sleep()`, Phone (2a) (`23111`/`23113`) Channel C progress via `toggle()` per segment + Channel A flash, graceful no-op on non-Nothing devices.
+- [x] `DownloadWorker.kt`: per-work temp dir and notification ID, safe `setForeground`, throttled notification progress, unthrottled Glyph segment updates with `line` percent fallback, `--no-playlist`, format fallback, real error reporting + `last_error` storage, proper `CancellationException` handling.
 
 ### Gate 5 — Application, Settings UI, Test Suite & APK Build
-- [ ] `InSaveApp.kt`: creates `download_progress` notification channel only (no main-thread native extraction).
-- [ ] `SettingsActivity.kt`: subfolder editor + live preview, `POST_NOTIFICATIONS` request (API 33+), safe `yt-dlp` updater (initializes engine first, runs off main thread via `lifecycleScope` without silently breaking), last-error viewer + Copy/Clear.
-- [ ] Run `./gradlew testDebugUnitTest assembleDebug` and verify zero errors.
-- [ ] Provide 3-step manual verification for installing and testing on Nothing Phone (2a).
+- [x] `InSaveApp.kt`: creates `download_progress` notification channel only (no main-thread native extraction).
+- [x] `SettingsActivity.kt`: subfolder editor + live preview, `POST_NOTIFICATIONS` request (API 33+), safe `yt-dlp` updater (initializes engine first, runs off main thread via `lifecycleScope`), last-error viewer + Copy/Clear.
+- [x] Rename output APK to `InSave-v2.0.0.apk`.
+- [x] Run `./gradlew testDebugUnitTest assembleDebug` and publish GitHub release `v2.0.0` on `main`.
 
 ---
 

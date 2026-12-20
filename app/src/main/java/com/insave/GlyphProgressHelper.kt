@@ -10,6 +10,9 @@ import kotlinx.coroutines.delay
 
 /**
  * Thread-safe Nothing Phone Glyph Interface controller. Safely no-ops on non-Nothing or pre-API-33 devices.
+ *
+ * Uses toggle() with explicit per-segment Channel C frames on Phone (2a) / (2a) Plus,
+ * matching the verified toggle() path used for the Channel A completion flash.
  */
 class GlyphProgressHelper(private val context: Context) {
 
@@ -23,6 +26,9 @@ class GlyphProgressHelper(private val context: Context) {
 
     @Volatile
     private var pendingProgress: Int? = null
+
+    @Volatile
+    private var lastLitSegments: Int = -1
 
     private var callback: GlyphManager.Callback? = null
 
@@ -38,9 +44,8 @@ class GlyphProgressHelper(private val context: Context) {
                             registerCurrentDevice(gm)
                             gm.openSession()
                             isSessionOpen = true
-                            pendingProgress?.let { percent ->
-                                displayPercent(gm, percent)
-                            }
+                            val initialPercent = pendingProgress ?: INITIAL_CONNECT_PERCENT
+                            displayPercent(gm, initialPercent)
                         }
                     }
                 }
@@ -77,6 +82,17 @@ class GlyphProgressHelper(private val context: Context) {
     suspend fun flashCompletion() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
 
+        val showedFullBar = synchronized(lock) {
+            val gm = glyphManager ?: return
+            if (!isSessionOpen) return
+            runCatching {
+                displayPercent(gm, 100)
+            }.isSuccess
+        }
+        if (showedFullBar) {
+            delay(FULL_BAR_HOLD_MS)
+        }
+
         val flashed = synchronized(lock) {
             val gm = glyphManager ?: return
             if (!isSessionOpen) return
@@ -108,6 +124,7 @@ class GlyphProgressHelper(private val context: Context) {
             glyphManager = null
             callback = null
             pendingProgress = null
+            lastLitSegments = -1
         }
     }
 
@@ -122,11 +139,28 @@ class GlyphProgressHelper(private val context: Context) {
     }
 
     private fun displayPercent(gm: GlyphManager, percent: Int) {
-        val frame = gm.glyphFrameBuilder.buildChannelC().build()
-        gm.displayProgress(frame, percent)
+        if (Common.is23111() || Common.is23113()) {
+            val totalSegments = PHONE_2A_CHANNEL_C_SEGMENTS
+            val litSegments = ((percent.coerceIn(0, 100) * totalSegments) + 99) / 100
+            val clampedSegments = litSegments.coerceIn(1, totalSegments)
+            if (clampedSegments == lastLitSegments) return
+            lastLitSegments = clampedSegments
+
+            val builder = gm.glyphFrameBuilder
+            for (index in 0 until clampedSegments) {
+                builder.buildChannel(Glyph.Code_23111.C_1 + index)
+            }
+            gm.toggle(builder.build())
+        } else {
+            val frame = gm.glyphFrameBuilder.buildChannelC().build()
+            gm.displayProgress(frame, percent)
+        }
     }
 
     private companion object {
+        const val PHONE_2A_CHANNEL_C_SEGMENTS = 24
+        const val INITIAL_CONNECT_PERCENT = 1
+        const val FULL_BAR_HOLD_MS = 200L
         const val COMPLETION_FLASH_MS = 350L
     }
 }

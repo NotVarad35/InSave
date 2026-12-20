@@ -160,18 +160,23 @@ class DownloadWorker(
         var lastPercent = -1
         var lastUpdateMs = 0L
 
-        YoutubeDL.getInstance().execute(request) { progress, _, _ ->
-            if (progress <= 0f) return@execute
-            val percent = progress.toInt().coerceIn(0, 100)
+        YoutubeDL.getInstance().execute(request) { progress, _, line ->
+            val resolvedProgress = if (progress > 0f) {
+                progress
+            } else {
+                parsePercentFromLine(line) ?: return@execute
+            }
+            val percent = resolvedProgress.toInt().coerceIn(0, 100)
+            glyphHelper.updateProgress(percent)
+
             val now = SystemClock.elapsedRealtime()
-            val shouldUpdate = percent == 100 ||
+            val shouldUpdateNotification = percent == 100 ||
                 percent - lastPercent >= PROGRESS_STEP_PERCENT ||
                 now - lastUpdateMs >= PROGRESS_MIN_INTERVAL_MS
 
-            if (shouldUpdate) {
+            if (shouldUpdateNotification) {
                 lastPercent = percent
                 lastUpdateMs = now
-                glyphHelper.updateProgress(percent)
                 updateNotification(
                     text = applicationContext.getString(R.string.notification_downloading_percent, percent),
                     progressPercent = percent,
@@ -256,6 +261,12 @@ class DownloadWorker(
         return Result.failure()
     }
 
+    private fun parsePercentFromLine(line: String?): Float? {
+        if (line.isNullOrBlank()) return null
+        val value = LINE_PERCENT_REGEX.find(line)?.groupValues?.getOrNull(1)?.toFloatOrNull() ?: return null
+        return value.takeIf { it in 1f..100f }
+    }
+
     private fun cleanErrorMessage(raw: String): String {
         val stripped = ANSI_ESCAPE_REGEX.replace(raw, "").trim()
         return stripped.ifBlank { applicationContext.getString(R.string.error_unknown) }
@@ -270,5 +281,6 @@ class DownloadWorker(
         private const val PROGRESS_MIN_INTERVAL_MS = 500L
         private const val MAX_NOTIFICATION_ERROR_LENGTH = 140
         private val ANSI_ESCAPE_REGEX = Regex("""\u001B\[[0-9;]*[A-Za-z]""")
+        private val LINE_PERCENT_REGEX = Regex("""(\d{1,3}(?:\.\d+)?)%""")
     }
 }

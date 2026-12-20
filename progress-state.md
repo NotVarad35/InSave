@@ -26,11 +26,19 @@
 | **Gate 2** | Gradle config, manifest (`<queries>`), monochrome icon, layouts/strings | ✅ Complete |
 | **Gate 3** | Extractors, sanitizers, preferences, `ShareReceiverActivity` & unit tests | ✅ Complete |
 | **Gate 4** | `EngineInitializer`, `MediaStoreHelper`, `GlyphProgressHelper`, `DownloadWorker` | ✅ Complete |
-| **Gate 5** | `InSaveApp`, `SettingsActivity`, unit tests & `app-debug.apk` build | ✅ Complete |
+| **Gate 5** | `InSaveApp`, `SettingsActivity`, unit tests & `InSave-v2.0.0.apk` build | ✅ Complete |
+| **Gate 6** | Phone (2a) Channel C Glyph fix, APK rename, docs & v2.0.0 release | ✅ Complete |
 
 ---
 
 ## Session Log
+
+### 2026-12-20 — Gate 6: Glyph Channel C Fix, APK Rename & Release Prep
+- Verified on physical Nothing Phone (2a): downloads work and Channel A completion flash fires; Channel C progress bar did not light up using `displayProgress()`.
+- Fixed `GlyphProgressHelper.kt` to drive Phone (2a) / (2a) Plus Channel C (`C_1`..`C_24`) directly via `toggle()` (the same verified IPC path as Channel A), show an initial `C_1` segment immediately on service connect, deduplicate unchanged segment counts, and hold `100%` for `200 ms` before flashing Channel A.
+- Updated `DownloadWorker.kt` to send unthrottled progress values to `GlyphProgressHelper` and fall back to parsing `%` from yt-dlp output lines when `progress <= 0f`.
+- Configured `app/build.gradle.kts` to output `InSave-v2.0.0.apk`.
+- Added `README.md`, updated `spec.md` and `progress-state.md`.
 
 ### 2026-12-20 — Gate 5: Application, Settings UI & Build Check
 - Added `InSaveApp.kt` (notification channel only; no main-thread native extraction).
