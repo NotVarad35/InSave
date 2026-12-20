@@ -4,24 +4,23 @@ plugins {
 }
 
 android {
-    namespace = "com.instareeelsaver"
+    namespace = "com.insave"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.instareeelsaver"
-        minSdk = 26
+        applicationId = "com.insave"
+        minSdk = 29
         targetSdk = 34
         versionCode = 1
-        versionName = "1.0.0"
+        versionName = "2.0.0"
 
-        // Only ship ARM64 (devices); strips unused ABIs to keep APK lean for physical Nothing Phone (2a).
+        // Ship ARM64 only to keep APK slim for modern physical devices (Nothing Phone 2a).
         ndk {
             abiFilters += listOf("arm64-v8a")
         }
     }
 
-    // Required so the embedded Python interpreter and FFmpeg binaries are extracted to disk
-    // and can be executed at runtime (they cannot run from a compressed zip entry).
+    // Embedded Python interpreter and FFmpeg binaries must be extracted to disk to execute.
     packaging {
         jniLibs {
             useLegacyPackaging = true
@@ -30,7 +29,7 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false // ProGuard rules added only when a build error requires them
+            isMinifyEnabled = false
         }
     }
 
@@ -49,21 +48,22 @@ android {
 }
 
 dependencies {
-    // AndroidX core
+    // AndroidX core & UI (versions pinned in gradle/libs.versions.toml, Apache-2.0)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    // Background execution
+    // Background execution (Apache-2.0)
     implementation(libs.androidx.work.runtime.ktx)
 
-    // On-device video extraction engine — v0.18.1 (Maven Central, Apache-2.0)
-    // No lighter alternative: youtubedl-android is the only on-device yt-dlp wrapper for Android.
+    // On-device video extraction — v0.18.1 (Maven Central, Apache-2.0)
+    // Only maintained on-device yt-dlp + FFmpeg wrapper for Android.
     implementation(libs.youtubedl.android.library)
     implementation(libs.youtubedl.android.ffmpeg)
 
-    // Nothing Phone Glyph SDK
+    // Nothing Phone Glyph SDK (local AAR in app/libs/)
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar", "*.aar"))))
 
-    // Unit testing — pure JVM, no Android framework needed for InstagramUrlExtractor
+    // Unit testing — pure JVM (EPL-1.0)
     testImplementation(libs.junit)
 }

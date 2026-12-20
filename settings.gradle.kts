@@ -17,10 +17,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // JitPack — kept for any transitive dependencies that still reside there
+        // Kept for transitive dependencies still hosted on JitPack
         maven { url = uri("https://jitpack.io") }
     }
 }
 
-rootProject.name = "InstaReelSaver"
+rootProject.name = "InSave"
 include(":app")

@@ -2,42 +2,43 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Allow Nothing Glyph SDK (requires API 33+) while keeping app minSdk 26 -->
+    <!-- Glyph SDK AAR declares minSdk 33; runtime access is guarded by SDK_INT >= 33. -->
     <uses-sdk tools:overrideLibrary="com.nothing.thirdparty" />
 
-    <!-- Network access for yt-dlp to reach Instagram CDN -->
+    <!-- Android 11+ package visibility required for GlyphManager to bind GlyphService. -->
+    <queries>
+        <package android:name="com.nothing.thirdparty" />
+    </queries>
+
+    <!-- Network access for yt-dlp extraction and updates -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Required to promote DownloadWorker to a foreground service -->
+    <!-- Required for WorkManager foreground service execution -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
-    <!-- Runtime permission required on Android 13+ to post progress notifications -->
+    <!-- Required on Android 13+ (API 33+) to display download notifications -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Nothing Glyph Interface permission -->
+    <!-- Nothing Phone Glyph Interface permission -->
     <uses-permission android:name="com.nothing.ketchum.permission.ENABLE" />
 
-    <!-- Write to public Movies/ directory on Android 9 and below (SDK ≤ 28) -->
-    <uses-permission
-        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="28" />
-
     <application
-        android:name=".InstaReelSaverApp"
+        android:name=".InSaveApp"
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.InstaReelSaver"
-        android:extractNativeLibs="true">
+        android:theme="@style/Theme.InSave">
 
-        <!-- Nothing Glyph Developer Key (test key for debug/local development) -->
-        <meta-data android:name="NothingKey" android:value="test" />
+        <!-- Nothing Glyph Developer Key (debug/local testing) -->
+        <meta-data
+            android:name="NothingKey"
+            android:value="test" />
 
-        <!--
-            SettingsActivity — Visible launcher entry point to view and configure the download folder.
-        -->
+        <!-- Minimal launcher screen for folder config, permissions, yt-dlp updater, and last error -->
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
@@ -48,16 +49,11 @@
             </intent-filter>
         </activity>
 
-        <!--
-            ShareReceiverActivity — zero-UI entry point.
-            Theme.NoDisplay: no window is created; app is invisible to the user.
-            Receives text/plain shares from Instagram (and any app sharing a URL).
-        -->
+        <!-- Zero-UI share receiver using platform Activity + Theme.NoDisplay -->
         <activity
             android:name=".ShareReceiverActivity"
             android:exported="true"
             android:theme="@android:style/Theme.NoDisplay">
-
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -65,15 +61,11 @@
             </intent-filter>
         </activity>
 
-        <!--
-            DownloadWorker runs inside a foreground service so Android does not kill
-            the process mid-download. DATA_SYNC type matches network + disk I/O work.
-        -->
+        <!-- WorkManager foreground service configured as dataSync for API 34+ compliance -->
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="dataSync"
-            tools:node="merge"
-            xmlns:tools="http://schemas.android.com/tools" />
+            tools:node="merge" />
 
     </application>
 

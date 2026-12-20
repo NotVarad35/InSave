@@ -23,7 +23,7 @@
 | Gate | Description | Status |
 |------|-------------|--------|
 | **Gate 1** | Docs updated & old `com.instareeelsaver` code removed on `remake/insave` | ✅ Complete |
-| **Gate 2** | Gradle config, manifest (`<queries>`), monochrome icon, layouts/strings | ⏳ Pending |
+| **Gate 2** | Gradle config, manifest (`<queries>`), monochrome icon, layouts/strings | ✅ Complete |
 | **Gate 3** | Extractors, sanitizers, preferences, `ShareReceiverActivity` & unit tests | ⏳ Pending |
 | **Gate 4** | `EngineInitializer`, `MediaStoreHelper`, `GlyphProgressHelper`, `DownloadWorker` | ⏳ Pending |
 | **Gate 5** | `InSaveApp`, `SettingsActivity`, unit tests & `app-debug.apk` build | ⏳ Pending |
@@ -31,6 +31,12 @@
 ---
 
 ## Session Log
+
+### 2026-12-20 — Gate 2: Gradle, Manifest & Resources
+- Configured `settings.gradle.kts`, `gradle/libs.versions.toml`, and `app/build.gradle.kts` (`com.insave`, `minSdk = 29`, `targetSdk = 34`, `arm64-v8a`, `lifecycle-runtime-ktx:2.7.0`, `youtubedl-android:0.18.1`).
+- Preserved `gradle.properties` (`D:/gradle-home`).
+- Rewrote `AndroidManifest.xml` with `<queries>` for `com.nothing.thirdparty`, no `WRITE_EXTERNAL_STORAGE`, `android:allowBackup="false"`, and `dataSync` foreground service.
+- Added monochrome vector notification icon `ic_stat_download.xml` and updated `strings.xml`, `themes.xml`, and `activity_settings.xml`.
 
 ### 2026-12-20 — Gate 1: Docs & Branch Reset
 - Created branch `remake/insave` from `main`.
