@@ -26,11 +26,17 @@
 | **Gate 2** | Gradle config, manifest (`<queries>`), monochrome icon, layouts/strings | ✅ Complete |
 | **Gate 3** | Extractors, sanitizers, preferences, `ShareReceiverActivity` & unit tests | ✅ Complete |
 | **Gate 4** | `EngineInitializer`, `MediaStoreHelper`, `GlyphProgressHelper`, `DownloadWorker` | ✅ Complete |
-| **Gate 5** | `InSaveApp`, `SettingsActivity`, unit tests & `app-debug.apk` build | ⏳ Pending |
+| **Gate 5** | `InSaveApp`, `SettingsActivity`, unit tests & `app-debug.apk` build | ⚠️ Code complete / SDK missing locally |
 
 ---
 
 ## Session Log
+
+### 2026-12-20 — Gate 5: Application, Settings UI & Build Check
+- Added `InSaveApp.kt` (notification channel only; no main-thread native extraction).
+- Added `SettingsActivity.kt` (subfolder editor + live preview, `POST_NOTIFICATIONS` request on API 33+, `lifecycleScope` + `EngineInitializer` `yt-dlp` updater, last-error display with Copy and Clear buttons).
+- Ran static hygiene check: zero `Log.d`/`Log.v`/`println`/`TODO` hits across `app/src`.
+- Ran `./gradlew.bat testDebugUnitTest assembleDebug`: Gradle 8.6 downloaded successfully, then stopped because no Android SDK is present on this machine (`ANDROID_HOME=Q:\git\app-related\Android` does not exist; `D:\android-sdk` not found). Needs `local.properties` pointing to a valid Android SDK (API 34) to execute tests and produce `app-debug.apk`.
 
 ### 2026-12-20 — Gate 4: Engine, MediaStore, Glyph & Worker
 - Added `EngineInitializer.kt` (Mutex-guarded lazy `YoutubeDL` + `FFmpeg` init on `Dispatchers.IO`, reports real init failures).
